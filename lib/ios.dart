@@ -49,6 +49,19 @@ final List<_IosLaunchImageTemplate> _iOSBrandingImagesDark =
   ),
   // original image must be @3x
 ];
+final List<_IosLaunchImageTemplate> _iOSBackgroundImages =
+    <_IosLaunchImageTemplate>[
+  _IosLaunchImageTemplate(fileName: 'background.png', pixelDensity: 1),
+  _IosLaunchImageTemplate(
+    fileName: 'background@2x.png',
+    pixelDensity: 2,
+  ),
+  _IosLaunchImageTemplate(
+    fileName: 'background@3x.png',
+    pixelDensity: 3,
+  ),
+  // original image must be @3x
+];
 
 /// Create iOS splash screen
 void _createiOSSplash({
@@ -153,6 +166,8 @@ void _createiOSSplash({
         '${_flavorHelper.iOSAssetsLaunchImageBackgroundFolder}darkbackground.png',
     backgroundImageDestination:
         '${_flavorHelper.iOSAssetsLaunchImageBackgroundFolder}background.png',
+    backgroundImageFolderDestination:
+        _flavorHelper.iOSAssetsLaunchImageBackgroundFolder,
   );
 
   final backgroundImageFile = File(
@@ -163,7 +178,9 @@ void _createiOSSplash({
   backgroundImageFile.writeAsStringSync(
     (darkColor != null || darkBackgroundImage != null)
         ? _iOSLaunchBackgroundDarkJson
-        : _iOSLaunchBackgroundJson,
+        : (backgroundImage == null
+            ? _iOSLaunchBackgroundJson
+            : _iOSLaunchBackgroundJsonWithScale),
   );
 
   _applyInfoPList(plistFiles: plistFiles, fullscreen: fullscreen);
@@ -425,6 +442,7 @@ void _createBackground({
   required String? darkBackgroundImageSource,
   required String backgroundImageDestination,
   required String darkBackgroundImageDestination,
+  String? backgroundImageFolderDestination,
 }) {
   if (colorString != null) {
     final background = Image(width: 1, height: 1);
@@ -441,6 +459,8 @@ void _createBackground({
     createBackgroundImage(
       imageDestination: backgroundImageDestination,
       imageSource: backgroundImageSource,
+      list: _iOSBackgroundImages,
+      backgroundImageFolderDestination: backgroundImageFolderDestination,
     );
   } else {
     throw Exception('No color string or background image!');

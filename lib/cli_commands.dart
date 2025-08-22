@@ -313,10 +313,14 @@ String? _checkImageExists({
 void createBackgroundImage({
   required String imageDestination,
   required String imageSource,
+  List<_IosLaunchImageTemplate> list = const [],
+  String? backgroundImageFolderDestination,
 }) {
   // Copy will not work if the directory does not exist, so createSync
   // will ensure that the directory exists.
   File(imageDestination).createSync(recursive: true);
+  final shouldGenerateScale =
+      list.isNotEmpty && backgroundImageFolderDestination != null;
 
   // If source image is not already png, convert it, otherwise just copy it.
   if (p.extension(imageSource).toLowerCase() != '.png') {
@@ -325,11 +329,28 @@ void createBackgroundImage({
       print('$imageSource could not be read');
       exit(1);
     }
-    File(imageDestination)
-      ..createSync(recursive: true)
-      ..writeAsBytesSync(encodePng(image));
+
+    if (shouldGenerateScale) {
+      _applyImageiOS(
+        imagePath: imageDestination,
+        list: list,
+        targetPath: backgroundImageFolderDestination,
+      );
+    } else {
+      File(imageDestination)
+        ..createSync(recursive: true)
+        ..writeAsBytesSync(encodePng(image));
+    }
   } else {
-    File(imageSource).copySync(imageDestination);
+    if (shouldGenerateScale) {
+      _applyImageiOS(
+        imagePath: imageSource,
+        list: list,
+        targetPath: backgroundImageFolderDestination,
+      );
+    } else {
+      File(imageSource).copySync(imageDestination);
+    }
   }
 }
 

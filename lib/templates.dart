@@ -339,6 +339,32 @@ const String _iOSLaunchBackgroundJson = '''
 }
 ''';
 
+const String _iOSLaunchBackgroundJsonWithScale = '''
+{
+  "images" : [
+    {
+      "filename" : "background.png",
+      "idiom" : "universal",
+      "scale" : "1x"
+    },
+    {
+      "filename" : "background@2x.png",
+      "idiom" : "universal",
+      "scale" : "2x"
+    },
+    {
+      "filename" : "background@3x.png",
+      "idiom" : "universal",
+      "scale" : "3x"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}
+''';
+
 const String _iOSLaunchBackgroundDarkJson = '''
 {
   "images" : [
