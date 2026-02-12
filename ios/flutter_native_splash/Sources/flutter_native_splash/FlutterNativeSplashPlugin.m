@@ -1,4 +1,4 @@
-#import "./include/flutter_native_splash/FlutterNativeSplashPlugin.h"
+#import <flutter_native_splash/FlutterNativeSplashPlugin.h>
 
 @implementation FlutterNativeSplashPlugin
 + (void)registerWithRegistrar:(NSObject<FlutterPluginRegistrar>*)registrar {
